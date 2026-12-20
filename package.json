@@ -1,0 +1,12 @@
+{
+  "name": "kids-earthly-path-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Kids Earthly Path storybook website",
+  "scripts": {
+    "dev": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "start": "npm run dev",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

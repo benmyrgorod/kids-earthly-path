@@ -5,7 +5,7 @@ const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const name of ['index.html', 'styles.css', 'assets']) {
+for (const name of ['index.html', 'styles.css', 'site.js', 'assets']) {
   await cp(new URL(name, root), new URL(name, output), { recursive: true });
 }
 console.log(`Built static website at ${fileURLToPath(output)}`);

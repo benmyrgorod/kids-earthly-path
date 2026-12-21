@@ -46,7 +46,7 @@ h1 em { color: var(--gold); }
 .hero-byline span { color: var(--ink); }
 .hero-intro { max-width: 393px; margin-top: 24px; font-size: 14px; line-height: 1.95; color: #5f6a5f; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 147px; min-height: 52px; padding: 12px 24px; border: 1px solid var(--green); border-radius: 5px; font-size: 13px; font-weight: 500; transition: background .2s, color .2s, transform .2s; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 147px; min-height: 52px; padding: 12px 24px; border: 1px solid var(--green); border-radius: 5px; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
 .button svg { width: 19px; height: 19px; }
 .button-primary { background: var(--green); color: var(--paper); }
 .button-primary .button-arrow { margin-left: 13px; width: 17px; }
@@ -115,6 +115,21 @@ figcaption p { margin-top: 5px; color: var(--muted); font-size: 11px; line-heigh
 .closing-note svg { width: 31px; height: 31px; color: var(--gold); margin-bottom: 17px; }
 blockquote { font: 400 clamp(23px, 2.4vw, 33px)/1.4 var(--serif); letter-spacing: -.4px; }
 .closing-attribution { display: block; margin-top: 20px; font-size: 9px; letter-spacing: 2.3px; color: var(--muted); }
+html:has(.availability-dialog[open]) { overflow: hidden; }
+.availability-dialog { width: min(480px, calc(100% - 36px)); max-height: calc(100svh - 36px); margin: auto; padding: 43px 38px 32px; border: 1px solid #d6d7bc; border-radius: 14px; background: radial-gradient(ellipse at 50% 0, #eeefd9 0, transparent 60%), var(--paper); color: var(--ink); box-shadow: 0 28px 90px #152a3350; }
+.availability-dialog::backdrop { background: #20352d80; backdrop-filter: blur(5px); }
+.availability-dialog form { margin: 0; text-align: center; }
+.availability-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--green); cursor: pointer; }
+.availability-close:hover { background: #e6e8d7; }
+.availability-close svg { width: 19px; height: 19px; }
+.availability-icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 24px; border: 1px solid #d9cea7; border-radius: 50%; color: var(--gold); }
+.availability-icon svg { width: 42px; height: 42px; }
+.availability-dialog .eyebrow { margin-bottom: 16px; color: var(--muted); font-size: 9px; letter-spacing: 1.8px; }
+.availability-dialog h2 { font-size: clamp(32px, 5vw, 41px); line-height: 1.16; }
+.availability-description { margin: 23px auto 0; max-width: 335px; font-size: 14px; line-height: 1.9; color: var(--muted); }
+.availability-description cite { font-style: normal; color: var(--ink); }
+.availability-dismiss { min-width: 190px; margin-top: 26px; }
+.availability-thanks { margin-top: 20px; font: italic 13px/1.7 var(--serif); color: var(--muted); }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 100px; padding-block: 25px; }
 .footer-wordmark { display: inline-flex; align-items: center; gap: 10px; font: 500 19px var(--serif); letter-spacing: -.5px; }
 .footer-wordmark span { color: var(--gold); font-size: 16px; }

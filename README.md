@@ -4,11 +4,11 @@ A responsive, dependency-free website for the illustrated book by Benjamin Myrgo
 
 ## Preview
 
-Run `npm run dev`, then open <http://localhost:5173>. Node.js and Python 3 are required for the development commands. The website itself is plain HTML and CSS and requires no JavaScript.
+Run `npm run dev`, then open <http://localhost:5173>. Node.js and Python 3 are required for the development commands. The website uses plain HTML, CSS, and a small JavaScript file for the Buy availability message.
 
 ## Build
 
-Run `npm run build`. Deploy the contents of `dist/` to any static web host, or serve the root `index.html`, `styles.css`, and `assets/` directly. No dependencies need to be installed.
+Run `npm run build`. Deploy the contents of `dist/` to any static web host, or serve the root `index.html`, `styles.css`, `site.js`, and `assets/` directly. No dependencies need to be installed.
 
 Run `npm run check` after building to verify that local asset references exist and work under the GitHub Pages project path.
 
@@ -20,7 +20,7 @@ The Pages publishing source is **GitHub Actions** under repository **Settings â†
 
 ## Buttons
 
-The two main buttons deliberately link to `#buy` and `#print`. Replace their `href` values in `index.html` when the destinations are ready. There is no printable edition or checkout included.
+The Print button links to the [Google Drive folder](https://drive.google.com/drive/u/0/folders/12X3mJQSDcTNdgH5fLHU3I-07vDhdtB0v). The Buy button opens a message explaining that the book is being printed and inviting readers to check back later. The message closes with either close button, the Escape key, or a click outside it.
 
 ## Artwork and copyright
 

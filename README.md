@@ -20,7 +20,7 @@ The Pages publishing source is **GitHub Actions** under repository **Settings â†
 
 ## Buttons
 
-The Print button downloads the [printable PDF](https://drive.google.com/uc?export=download&id=1JBBg7xOMjEE4GdFKSl9TFtm-JENXhqTO). The Buy button opens a message explaining that the book is being printed and inviting readers to check back later. The message closes with either close button, the Escape key, or a click outside it.
+The Print button downloads the [printable PDF](https://drive.google.com/uc?export=download&id=1JBBg7xOMjEE4GdFKSl9TFtm-JENXhqTO). The Read button opens the [reading edition](https://drive.google.com/file/d/1MnSxOHxZsKpap2alq-sBC4fjxR5nVE-Q/view?usp=drivesdk) in Google Drive. The Buy button opens a message explaining that the book is being printed and inviting readers to check back later. The message closes with either close button, the Escape key, or a click outside it.
 
 ## Artwork and copyright
 

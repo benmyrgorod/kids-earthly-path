@@ -52,6 +52,9 @@ h1 em { color: var(--gold); }
 .button-primary .button-arrow { margin-left: 13px; width: 17px; }
 .button-primary:hover { background: #254b37; transform: translateY(-2px); }
 .button-secondary:hover { background: #e8ecde; transform: translateY(-2px); }
+.text-download { margin-top: 15px; font-size: 12px; line-height: 1.8; }
+.text-download a { color: var(--green); text-decoration: underline; text-decoration-color: #98a58c; text-underline-offset: 3px; }
+.text-download a:hover { text-decoration-color: currentColor; }
 .hero-note { margin-top: 17px; color: var(--muted); font-size: 11px; letter-spacing: .15px; }
 .hero-art { position: relative; padding: 44px 0 40px; min-width: 0; }
 .art-halo { position: absolute; width: 105%; aspect-ratio: 1; top: 50%; left: 49%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, #e3e7cc 0%, #e9ebda 43%, #f1f2e4 62%, transparent 72%); border-radius: 50%; z-index: -1; }

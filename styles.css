@@ -49,6 +49,7 @@ h1 em { color: var(--gold); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 147px; min-height: 52px; padding: 12px 24px; border: 1px solid var(--green); border-radius: 5px; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
 .button svg { width: 19px; height: 19px; }
 .button-primary { background: var(--green); color: var(--paper); }
+.button-secondary { background: transparent; color: var(--green); }
 .button-primary .button-arrow { margin-left: 13px; width: 17px; }
 .button-primary:hover { background: #254b37; transform: translateY(-2px); }
 .button-secondary:hover { background: #e8ecde; transform: translateY(-2px); }
@@ -118,7 +119,7 @@ figcaption p { margin-top: 5px; color: var(--muted); font-size: 11px; line-heigh
 .closing-note svg { width: 31px; height: 31px; color: var(--gold); margin-bottom: 17px; }
 blockquote { font: 400 clamp(23px, 2.4vw, 33px)/1.4 var(--serif); letter-spacing: -.4px; }
 .closing-attribution { display: block; margin-top: 20px; font-size: 9px; letter-spacing: 2.3px; color: var(--muted); }
-html:has(.availability-dialog[open]) { overflow: hidden; }
+html:has(dialog[open]) { overflow: hidden; }
 .availability-dialog { width: min(480px, calc(100% - 36px)); max-height: calc(100svh - 36px); margin: auto; padding: 43px 38px 32px; border: 1px solid #d6d7bc; border-radius: 14px; background: radial-gradient(ellipse at 50% 0, #eeefd9 0, transparent 60%), var(--paper); color: var(--ink); box-shadow: 0 28px 90px #152a3350; }
 .availability-dialog::backdrop { background: #20352d80; backdrop-filter: blur(5px); }
 .availability-dialog form { margin: 0; text-align: center; }
@@ -133,6 +134,47 @@ html:has(.availability-dialog[open]) { overflow: hidden; }
 .availability-description cite { font-style: normal; color: var(--ink); }
 .availability-dismiss { min-width: 190px; margin-top: 26px; }
 .availability-thanks { margin-top: 20px; font: italic 13px/1.7 var(--serif); color: var(--muted); }
+
+.hero-actions .button { min-width: 120px; padding-inline: 20px; }
+.reader-dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #26332d; color: var(--paper); }
+.reader-dialog::backdrop { background: #26332d; }
+.reader-shell { display: flex; flex-direction: column; width: 100%; height: 100%; background: #26332d; color: var(--paper); }
+.reader-toolbar, .reader-footer { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 20px; background: var(--paper); color: var(--ink); }
+.reader-toolbar { padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); border-bottom: 1px solid var(--line); }
+.reader-heading h2 { font: 500 23px/1.2 var(--serif); letter-spacing: -.5px; }
+.reader-heading p { margin-top: 4px; font-size: 11px; color: var(--muted); }
+.reader-tools, .reader-pagination { display: flex; align-items: center; gap: 8px; }
+.reader-control { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 44px; height: 44px; padding: 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--green); font: 400 23px/1 var(--sans); cursor: pointer; }
+.reader-control:hover:enabled { border-color: #cdd3be; background: #e8ecde; }
+.reader-control:disabled { opacity: .35; cursor: default; }
+.reader-control[hidden], .reader-message[hidden], #reader-canvas[hidden], #reader-retry[hidden] { display: none; }
+.reader-fit { font-size: 12px; min-width: 70px; border-color: #d6dccb; }
+.reader-control svg { width: 20px; height: 20px; }
+.reader-close { margin-left: 5px; border-color: #d6dccb; }
+.reader-stage { position: relative; display: flex; flex: 1; min-height: 0; padding: 24px; overflow: auto; overscroll-behavior: contain; }
+#reader-canvas { display: block; flex-shrink: 0; margin: auto; background: white; box-shadow: 0 8px 35px #0005; }
+.reader-message { margin: auto; max-width: 380px; padding: 24px; text-align: center; font-size: 15px; line-height: 1.8; }
+.reader-message .button { margin-top: 20px; background: var(--paper); color: var(--green); }
+.reader-footer { min-height: 68px; padding: 10px max(24px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); border-top: 1px solid var(--line); font-size: 12px; }
+.reader-hint { flex: 1; font: italic 14px/1.4 var(--serif); color: var(--muted); }
+.reader-download { flex: 1; text-align: right; text-decoration: underline; text-underline-offset: 4px; color: var(--green); }
+.reader-pagination { flex-shrink: 0; gap: 8px; white-space: nowrap; }
+.reader-pagination input { width: 50px; height: 38px; padding: 5px; border: 1px solid #cdd3be; border-radius: 4px; background: white; color: var(--ink); font: inherit; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.reader-pagination input::-webkit-inner-spin-button, .reader-pagination input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.reader-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  .reader-toolbar { flex-wrap: wrap; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 12px 10px; }
+  .reader-heading { flex: 1; min-width: 160px; }
+  .reader-heading h2 { font-size: 20px; }
+  .reader-heading p { font-size: 10px; }
+  .reader-tools { flex: 1; justify-content: flex-end; gap: 4px; }
+  .reader-stage { padding: 12px; }
+  .reader-footer { gap: 8px; padding-inline: 12px; font-size: 11px; }
+  .reader-hint { display: none; }
+  .reader-pagination { gap: 5px; }
+  .reader-pagination input { width: 40px; }
+  .reader-download { flex: 0 1 auto; }
+}
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 100px; padding-block: 25px; }
 .footer-wordmark { display: inline-flex; align-items: center; gap: 10px; font: 500 19px var(--serif); letter-spacing: -.5px; }
 .footer-wordmark span { color: var(--gold); font-size: 16px; }

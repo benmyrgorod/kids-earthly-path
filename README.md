@@ -1,14 +1,14 @@
 # Kids Earthly Path
 
-A responsive, dependency-free website for the illustrated book by Benjamin Myrgorod. Includes original book artwork, an introduction, story previews, an author introduction, and the copyright credit from the supplied back cover.
+A responsive website for the illustrated book by Benjamin Myrgorod. Includes original book artwork, an introduction, story previews, a fullscreen PDF reader, an author introduction, and the copyright credit from the supplied back cover. No build dependencies need to be installed.
 
 ## Preview
 
-Run `npm run dev`, then open <http://localhost:5173>. Node.js and Python 3 are required for the development commands. The website uses plain HTML, CSS, and a small JavaScript file for the Buy availability message.
+Run `npm run dev`, then open <http://localhost:5173>. Node.js and Python 3 are required for the development commands. The website uses plain HTML, CSS, and JavaScript, with a bundled Mozilla PDF.js renderer loaded only when the reader opens.
 
 ## Build
 
-Run `npm run build`. Deploy the contents of `dist/` to any static web host, or serve the root `index.html`, `styles.css`, `site.js`, and `assets/` directly. No dependencies need to be installed.
+Run `npm run build`. Deploy the contents of `dist/` to any static web host, or serve the root `index.html`, `styles.css`, `site.js`, `reader.js`, and `assets/` directly. No dependencies need to be installed.
 
 Run `npm run check` after building to verify that local asset references exist and work under the GitHub Pages project path.
 
@@ -21,6 +21,14 @@ The Pages publishing source is **GitHub Actions** under repository **Settings â†
 ## Buttons
 
 The Print button downloads the [illustrated printable PDF](https://drive.google.com/uc?export=download&id=1JBBg7xOMjEE4GdFKSl9TFtm-JENXhqTO). The Buy button opens a message explaining that the book is being printed and inviting readers to check back later. The message closes with either close button, the Escape key, or a click outside it.
+
+The View button opens the illustrated book in a full-window reader and requests browser fullscreen where supported. The reader includes previous/next buttons, a page number field, zoom controls, Fit page, a fullscreen toggle, and a Close button. Left/Right arrows and Page Up/Page Down turn pages; Home/End jump to the first/last page. Escape exits browser fullscreen or closes the reader. Closing restores focus to View. Open PDF opens the reading copy directly as a fallback.
+
+Pages 8â€“13 appear upright in portrait orientation in the reader. These display rotations leave the PDF downloads unchanged.
+
+The reader uses `assets/kids-earthly-path-reading.pdf`, an optimized copy of the same 24-page illustrated PDF linked by Print. Page order, landscape orientation, and the original copyright text are preserved. The original print download remains unchanged. To regenerate the reading copy from an updated original, install Python's `pypdf` and `Pillow`, then run `python3 scripts/prepare-reading-pdf.py /path/to/original.pdf`.
+
+Mozilla PDF.js 6.5.438 (legacy build) and its standard fonts are bundled under `assets/pdfjs/`, with their licenses. No Google Drive preview, external renderer, or CDN is needed to read the book.
 
 Below the buttons, **Download printable PDF (verses only)** downloads the [text edition](https://drive.google.com/uc?export=download&id=1MnSxOHxZsKpap2alq-sBC4fjxR5nVE-Q).
 

@@ -46,6 +46,12 @@
             <path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7zM16.5 11h.5"/>
           </g>
         </symbol>
+        <symbol id="icon-fullscreen" viewBox="0 0 24 24">
+          <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
       </defs>
     </svg>
 
@@ -73,6 +79,7 @@
           <div class="hero-actions" aria-label="Get the book">
             <button class="button button-primary" type="button" id="buy-button" aria-haspopup="dialog" aria-controls="buy-dialog"><svg aria-hidden="true"><use href="#icon-book"/></svg><span>Buy</span><svg class="button-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
             <a class="button button-secondary" href="https://drive.google.com/uc?export=download&amp;id=1JBBg7xOMjEE4GdFKSl9TFtm-JENXhqTO" title="Download Kids Earthly Path (PDF)"><svg aria-hidden="true"><use href="#icon-print"/></svg><span>Print</span></a>
+            <button class="button button-secondary" type="button" id="view-button" aria-haspopup="dialog" aria-controls="reader-dialog"><svg aria-hidden="true"><use href="#icon-book"/></svg><span>View</span></button>
           </div>
           <p class="text-download"><a href="https://drive.google.com/uc?export=download&amp;id=1MnSxOHxZsKpap2alq-sBC4fjxR5nVE-Q" title="Download verses as a PDF (text only)">Download printable PDF (verses only)</a></p>
           <p class="hero-note">For little readers. For moments together.</p>
@@ -168,6 +175,35 @@
         <button class="button button-primary availability-dismiss" type="submit" autofocus>I’ll check back</button>
         <p class="availability-thanks">Thank you for your patience and your curiosity.</p>
       </form>
+    </dialog>
+
+    <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="reader-title">
+      <div class="reader-shell" id="reader-shell">
+        <header class="reader-toolbar">
+          <div class="reader-heading"><h2 id="reader-title">Kids Earthly Path</h2><p>By Benjamin Myrgorod</p></div>
+          <div class="reader-tools" aria-label="Reading controls">
+            <button class="reader-control" id="reader-zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+            <button class="reader-control reader-fit" id="reader-fit" type="button" title="Fit the whole page" disabled>Fit page</button>
+            <button class="reader-control" id="reader-zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+            <button class="reader-control" id="reader-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" hidden><svg aria-hidden="true"><use href="#icon-fullscreen"/></svg></button>
+            <button class="reader-control reader-close" id="reader-close" type="button" aria-label="Close reader" title="Close reader" autofocus><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+          </div>
+        </header>
+        <div class="reader-stage" id="reader-stage" aria-busy="true" tabindex="0" aria-label="Book page. Use the left and right arrow keys to turn pages.">
+          <canvas id="reader-canvas" role="img" aria-label="Book page" hidden></canvas>
+          <div class="reader-message" id="reader-message" role="status"><p id="reader-status">Opening your book…</p><button class="button button-secondary" id="reader-retry" type="button" hidden>Try again</button></div>
+        </div>
+        <footer class="reader-footer">
+          <span class="reader-hint">A little wonder, one page at a time.</span>
+          <div class="reader-pagination" aria-label="Page navigation">
+            <button class="reader-control" id="reader-previous" type="button" aria-label="Previous page" title="Previous page (Left arrow)" disabled>←</button>
+            <label for="reader-page">Page</label><input id="reader-page" type="number" min="1" value="1" inputmode="numeric" aria-label="Page number" disabled><span id="reader-page-count">of —</span>
+            <button class="reader-control" id="reader-next" type="button" aria-label="Next page" title="Next page (Right arrow)" disabled>→</button>
+          </div>
+          <a class="reader-download" href="assets/kids-earthly-path-reading.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+        </footer>
+        <p class="reader-announcement" id="reader-announcement" role="status" aria-live="polite"></p>
+      </div>
     </dialog>
 
     <footer class="site-footer page-width">

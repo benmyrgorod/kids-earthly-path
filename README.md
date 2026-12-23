@@ -30,7 +30,7 @@ The reader uses `assets/kids-earthly-path-reading.pdf`, an optimized copy of the
 
 Mozilla PDF.js 6.5.438 (legacy build) and its standard fonts are bundled under `assets/pdfjs/`, with their licenses. No Google Drive preview, external renderer, or CDN is needed to read the book.
 
-Below the buttons, **Download printable PDF (verses only)** downloads the [text edition](https://drive.google.com/uc?export=download&id=1MnSxOHxZsKpap2alq-sBC4fjxR5nVE-Q).
+Below the buttons, **Download printable PDF (verses only)** downloads a [PDF export](https://docs.google.com/document/d/1qX5rvh-Qwlx4jCWz_s4IyAXpP4jM88_voOYFTnI_uo0/export?format=pdf) of the [verses-only Google Doc](https://docs.google.com/document/d/1qX5rvh-Qwlx4jCWz_s4IyAXpP4jM88_voOYFTnI_uo0/edit), so the download reflects its latest contents.
 
 ## Artwork and copyright
 

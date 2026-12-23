@@ -13,6 +13,15 @@ const references = new Set([
   ...Array.from(javascript.matchAll(/(?:import\(\s*|new URL\(\s*)['"]([^'"]+)['"]/g), match => match[1]),
 ]);
 
+// Social crawlers read absolute metadata URLs; verify their assets are deployed too.
+for (const match of html.matchAll(/<meta\s+(?:property|name)=["'](?:og:image|twitter:image)["']\s+content=["']([^"']+)["']/g)) {
+  const image = new URL(match[1]);
+  if (image.origin !== 'https://kidsearthlypath.com') {
+    throw new Error(`Social image must use the public HTTPS site URL: ${match[1]}`);
+  }
+  references.add(`.${image.pathname}`);
+}
+
 let checked = 0;
 for (const reference of references) {
   if (reference.startsWith('#')) continue;

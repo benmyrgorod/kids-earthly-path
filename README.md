@@ -16,7 +16,19 @@ Run `npm run check` after building to verify that local asset references exist a
 
 The workflow in `.github/workflows/pages.yml` builds and checks pull requests to `main`. Every push to `main` builds, checks, and deploys `dist/` to GitHub Pages. You can also run it manually from the repository's Actions tab. Deployment runs only from `main`.
 
-The Pages publishing source is **GitHub Actions** under repository **Settings → Pages**. The deployment uses the `github-pages` environment and GitHub's built-in token, with no additional secrets required. The live URL is <https://benmyrgorod.github.io/kids-earthly-path/>.
+The Pages publishing source is **GitHub Actions** under repository **Settings → Pages**. The deployment uses the `github-pages` environment and GitHub's built-in token, with no additional secrets required. The live URL is <https://kidsearthlypath.com/>; the GitHub Pages project URL redirects there.
+
+## Social sharing
+
+Open Graph and X's `summary_large_image` card both use `https://kidsearthlypath.com/assets/book-cover-social.jpg` as the primary preview image. The 1200 × 630 JPEG includes the entire original cover on the site's cream background, keeping the title and author credit visible. The metadata includes the canonical site URL, image dimensions, image type, and alternative text, and is available in the initial HTML without JavaScript.
+
+The image's source layout is `scripts/social-cover.html`. To regenerate it, serve the project root, open that page at a 1200 × 630 viewport, and save a JPEG screenshot to `assets/book-cover-social.jpg`. Social networks may retain an earlier preview until their caches refresh.
+
+## Analytics
+
+The site loads GoatCounter asynchronously, using its own counter at <https://kidsearthlypath.goatcounter.com/>. This counter is separate from the other projects in the account. Its dashboard is private, and individual pageview records, sessions, and regional detail are disabled in the service settings; it reports aggregate statistics. These settings are managed in GoatCounter, independently of this repository. Localhost previews are not counted by GoatCounter's default script.
+
+Microsoft Clarity is intentionally omitted because children use this site directly and [Clarity's setup documentation](https://learn.microsoft.com/en-us/clarity/clarity-setup) excludes websites targeting under-18s.
 
 ## Buttons
 

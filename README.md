@@ -32,7 +32,7 @@ Microsoft Clarity is intentionally omitted because children use this site direct
 
 ## Buttons
 
-The Print button downloads the [illustrated printable PDF](https://drive.google.com/uc?export=download&id=1JBBg7xOMjEE4GdFKSl9TFtm-JENXhqTO). The Buy button opens a message explaining that the book is being printed and inviting readers to check back later. The message closes with either close button, the Escape key, or a click outside it.
+The Print button downloads the [illustrated printable PDF](https://drive.google.com/uc?export=download&id=1JBBg7xOMjEE4GdFKSl9TFtm-JENXhqTO). The Buy button opens a message explaining that the book is in production and inviting readers to check back later. The message closes with either close button, the Escape key, or a click outside it.
 
 The View button opens the illustrated book in a full-window reader and requests browser fullscreen where supported. The reader includes previous/next buttons, a page number field, zoom controls, Fit page, a fullscreen toggle, and a Close button. Left/Right arrows and Page Up/Page Down turn pages; Home/End jump to the first/last page. Escape exits browser fullscreen or closes the reader. Closing restores focus to View. Open PDF opens the reading copy directly as a fallback.
 
